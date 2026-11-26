@@ -1,0 +1,58 @@
+{
+  "name": "@rain-man/better-auth",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rainmansh/better-auth.git"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./client": {
+      "types": "./src/client.ts",
+      "default": "./src/client.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "test": "node --import tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "better-auth": "^1.7.7"
+  },
+  "devDependencies": {
+    "@rain-man/eslint-config": "0.1.0",
+    "@rain-man/typescript-config": "0.1.0",
+    "@types/node": "26.6.5",
+    "better-auth": "^1.7.12",
+    "eslint": "10.13.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./client": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}
